@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/brand/lognado.png';
+import '../styles/global.css';
+
+// Lognado's own pages. Layout.astro is Rosternado's: its menu, its "Delete Account" and its App Store banner do not belong here.
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+
+// These addresses are in the Lognado app and in its store entries. Moving a page breaks the links of every installed copy.
+const pages = [
+  { href: '/lognado/support.html', label: 'Support' },
+  { href: '/lognado/privacy.html', label: 'Privacy' },
+  { href: '/lognado/terms.html', label: 'Terms' },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lognado" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#0b1130" />
+    <link rel="icon" href={icon.src} type="image/png" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+      <div class="wrap wrap--narrow bar">
+        <a class="brand" href="/lognado/support.html">
+          <Image src={icon} alt="" width={32} height={32} densities={[1, 2, 3]} />
+          <span>Lognado</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              pages.map(({ href, label }) => (
+                <li>
+                  <a href={href} aria-current={path === href ? 'page' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="wrap wrap--narrow">
+        <p>&copy; 2027 İnanç Atil &middot; <a href="mailto:info@rosternado.com">info@rosternado.com</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  /* Lognado's accent for dark grounds. */
+  body {
+    --accent: #c9b3ff;
+    --accent-on: #1f1645;
+  }
+
+  header {
+    border-bottom: 1px solid var(--separator);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 0.85rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .brand img {
+    border-radius: 8px;
+  }
+
+  ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  nav a {
+    color: var(--text-dim);
+    font-size: var(--step--1);
+    font-weight: 500;
+    text-decoration: none;
+    padding-block: 0.4rem;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--text);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  footer {
+    border-top: 1px solid var(--separator);
+    padding-block: 2rem;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: var(--step--1);
+  }
+</style>

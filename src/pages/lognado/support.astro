@@ -1,0 +1,81 @@
+---
+import LognadoLayout from '../../layouts/LognadoLayout.astro';
+
+// The answers are those of the app's Help page (src/ui/help/answers.ts in Lognado). Keep them the same.
+---
+
+<LognadoLayout
+  title="Lognado: Support"
+  description="Help with the Lognado pilot logbook: changing phones, backups, importing an old logbook, and how to reach us."
+>
+  <div class="wrap wrap--narrow legal">
+    <div class="page-head">
+      <h1>Support</h1>
+    </div>
+
+    <div class="card card--text">
+      <h2>Write to us</h2>
+      <p>Questions, a fault or an idea? Tell us your versions of Lognado and of iOS or Android. In the app, Help &rarr;
+        Write to us adds both.</p>
+      <p>Please don't send your logbook or a backup: they hold your flights and the names of other people. Two or three
+        invented lines are enough to show a problem.</p>
+      <a class="email" href="mailto:info@rosternado.com?subject=Lognado">info@rosternado.com</a>
+    </div>
+
+    <div class="card card--text">
+      <h2>Questions</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">How do I change to a new phone?</div>
+        <div class="faq-a">Open Settings &rarr; Backup and make a backup file. Send the file to the new phone. There, choose
+          &ldquo;Restore a backup&rdquo; when Lognado starts, or later in Settings &rarr; Backup. It replaces everything in
+          the app on that phone.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What if I lose this phone?</div>
+        <div class="faq-a">Your logbook is on your phone only, and we have no copy. With a backup file you can restore it on
+          another phone. Keep that file somewhere else: in your cloud storage, in a mail to yourself or on a computer.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How do I move my old logbook in?</div>
+        <div class="faq-a">Settings &rarr; Import a logbook. Help in the app has a short guide for LogTen, CrewLounge
+          PILOTLOG, ForeFlight, MyFlightbook and paper. Any other CSV with one line for each flight can come in too. You
+          compare the totals before anything is saved.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Why is my total different from my old app?</div>
+        <div class="faq-a">Lognado keeps whole minutes for each flight. An app that adds up rounded decimals gets a slightly
+          different total. Flights that wait for your check don't count yet, flights you already had are not added twice, and
+          simulator time is never flight time.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What if an import is wrong?</div>
+        <div class="faq-a">Take it out again in Settings &rarr; Earlier imports. Flights that you changed after the import
+          stay. Then tell us which app the file came from, which total is wrong and by how much.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Are the times from my roster planned or flown?</div>
+        <div class="faq-a">They can be either, so each of these flights waits for you. Tap a time to type what you flew, then
+          confirm. Only then does it count.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Who can see my logbook?</div>
+        <div class="faq-a">Only you. It is on your phone until you share a PDF, a spreadsheet or a backup. There is no
+          account, no ads and no tracking. If you connect Rosternado, Lognado reads your roster from there and sends it
+          nothing from your logbook. More is in the <a href="/lognado/privacy.html">privacy policy</a>.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How do I delete my data?</div>
+        <div class="faq-a">Delete the app: that deletes the logbook on your phone, and there is no copy with us. Make a backup
+          file first if you want to keep it.</div>
+      </div>
+    </div>
+  </div>
+</LognadoLayout>
